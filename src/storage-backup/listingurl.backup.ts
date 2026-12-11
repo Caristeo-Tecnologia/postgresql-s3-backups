@@ -12,6 +12,9 @@ export const backupFromListingUrl = async () => {
   if (!listingUrl) {
     throw new Error('FILES_BACKUP_LISTING_URL is required when FILES_BACKUP_SOURCE=listingUrl');
   }
+
+  console.log("Using listingUrl: " + listingUrl)
+    
   const tempDir = path.join(__dirname, '../temp');
 
   const response = await axios.get(listingUrl, { timeout: 30000 });
